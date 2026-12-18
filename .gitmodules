@@ -1,0 +1,18 @@
+[submodule "libs/miniaudio"]
+	path = libs/miniaudio
+	url = https://github.com/mackron/miniaudio.git
+[submodule "libs/portaudio"]
+	path = libs/portaudio
+	url = https://github.com/PortAudio/portaudio.git
+[submodule "libs/libsndfile"]
+	path = libs/libsndfile
+	url = https://github.com/libsndfile/libsndfile.git
+[submodule "libs/sox"]
+	path = libs/sox
+	url = https://git.code.sf.net/p/sox/code
+[submodule "libs/opus"]
+	path = libs/opus
+	url = https://github.com/xiph/opus.git
+[submodule "libs/omniaudio"]
+	path = libs/omniaudio
+	url = https://github.com/robertpelloni/omniaudio.git
