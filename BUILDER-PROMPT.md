@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CMake + Ninja for PortAudio, libsndfile, and Opus (Opus also offers Meson); SoX is autotools; miniaudio is a single header with no build at all.
+
+## Build order (against the pinned references)
+1. `libs/miniaudio` — header only, verify by compiling its examples. 2. `libs/portaudio` (CMake). 3. `libs/libsndfile` (CMake; optionally against the built Opus/FLAC). 4. `libs/opus` (CMake). 5. `libs/sox` (autotools: `./configure && make`). 6. `libs/omniaudio` — the in-house line, built by its own project instructions.
+
+## Entry points
+Per library in-tree defaults; SoX is the exception (autotools). The combined tree gets a CMake superbuild when the combine starts.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each library's own test suite green. 3. A null-device render test: synthesize a sine, write it via libsndfile, read it back, compare sample-exact — no audio hardware involved.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
